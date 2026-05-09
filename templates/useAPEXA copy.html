@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="../static/styles.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+        <script src="script.js"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+        <title>Schedule | APexa</title> 
+    </head> 
+    <body>
+        <header>
+            <div class="header">
+                <a href="" class="logo"><img id="header-logo" src='static/logo.png'></a>
+                <div class="topnav-centered">
+                    <a href="" class="inactive">Home</a>
+                    <a class="inactive" href="info">Info</a>
+                    <a class="inactive" href="aboutus">About Us</a>
+                </div>
+                <div class="header-right">
+                    <a href="{{ url_for('changePassword') }}"><button id='changePassword'>Change Password</button></a>
+                    <a href="{{ url_for('logout') }}">
+                            <button id='signOut' type="submit">Sign Out</button>
+                    </a>
+              </div>
+        </header>
+        <div class="userBar">
+            <p class="showun">Logged in as {% if username %}<b>{{ username }}</b>{% endif %}</p>
+        </div>
+        <div class="checkSchedule">
+            <div class="weekdays">
+                <li>
+                <h1>Courses Data</h1>
+                {% for day, courses in study_schedule.items() %}
+                    <h2>DAY: {{ day }}</h2>
+                    {% for course, units in courses.items() %}
+                        <h3>{{ course }}</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Unit</th>
+                                    <th>Score</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for unit, score in units.items() %}
+                                    <tr>
+                                        <td>{{ unit }}</td>
+                                        <td>{{ score }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    {% endfor %}
+                {% endfor %}
+            </li>
+            </div>
+            <div class = "courseSelections">
+                <h2>Courses Selected:</h2>
+                <h5 id="courses">hello</h5>
+            </div>
+            <div class="weekdays">
+                <table id="schedule">
+                    <tr>
+                      <th>Date 1</th>
+                      <th>Date 2</th>
+                      <th>Date 3</th>
+                      <th>Date 4</th>
+                      <th>Date 5</th>
+                      <th>Date 6</th>
+                      <th>Date 7</th>
+                    </tr>
+                    <tr>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                </table>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Day</th>
+                            <th>Course</th>
+                            <th>Units</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for key, day in schedule.items() %}
+                        <tr>
+                            <td rowspan="{{ day|length }}">{{ day.date }}</td>
+                            <td rowspan="{{ day|length }}">{{ day.day }}</td>
+                            {% for course, units in day.items() %}
+                            {% if loop.index > 2 %}
+                            <td>{{ course }}</td>
+                            <td>
+                                {% for unit, percent in units.items() %}
+                                {{ unit }}: {{ percent }}<br>
+                                {% endfor %}
+                            </td>
+                            </tr>
+                            {% endif %}
+                            {% endfor %}
+                        {% endfor %}
+                    </tbody>
+                </table>
+            
+            </div>
+        </div>
+    </body>
+</html>
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="static/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <script src="script.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <title>Schedule | APexa</title>
+</head>
+
+<body>
+    <header>
+        <div class="header">
+            <a href="" class="logo"><img id="header-logo" src='static/logo.png'></a>
+            <div class="topnav-centered">
+                <a href="" class="inactive">Home</a>
+                <a class="inactive" href="info">Info</a>
+                <a class="inactive" href="aboutus">About Us</a>
+            </div>
+            <div class="header-right">
+                <a href="{{ url_for('changePassword') }}"><button id='changePassword'>Change Password</button></a>
+                <a href="{{ url_for('logout') }}">
+                    <button id='signOut' type="submit">Sign Out</button>
+                </a>
+            </div>
+    </header>
+    <div class="userBar">
+        <p class="showun">Logged in as {% if username %}<b>{{ username }}</b>{% endif %}</p>
+    </div>
+    <div class="checkSchedule">
+        <div class="courseSelections">
+            <h2>Content to Review Today:</h2>
+            <h5 id="courses">hello</h5>
+        </div>
+        <div class="weekdays">
+            <h2>Calender</h2>
+            <table id="schedule">
+                
+                <tr>
+                    <th>Date {{day_number}}</th>
+                    <th>Course</th>
+                    <th>Unit</th>
+                    <th>Percentage</th>
+                </tr>
+                {% for day_number, details in study_schedule.study_schedule.items() %}
+                {% for key, value in details.items() %}
+                {% if key.startswith('Course') %}
+                {% set course_name = key %}
+                {% set units = value %}
+                {% for unit_name, completion in units.items() %}
+                <tr>
+                    {% if loop.first %}
+                    <td rowspan="{{ units|length }}">{{ details.date }}</td>
+                    <td rowspan="{{ units|length }}">{{ course_name }}</td>
+                    {% endif %}
+                    <td>{{ unit_name }}</td>
+                    <td>{{ completion }}</td>
+                </tr>
+                {% endfor %}
+                {% endif %}
+                {% endfor %}
+                {% endfor %}
+                </tr>
+
+            </table>
+        </div>
+</body>
+
+</html>

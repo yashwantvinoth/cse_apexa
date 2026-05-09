@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="static/styles.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+      <!--  <script src="script.js"></script> -->
+        <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+        <title>Settings | APexa</title> 
+    </head> 
+    <body>
+        <header>
+            <div class="header">
+                <a href="/" class="logo"><img id="header-logo" src='static/logo.png'></a>
+                <div class="topnav-centered">
+                    <a href="/" class="inactive">Home</a>
+                    <a class="inactive" href="info">Info</a>
+                    <a class="inactive" href="aboutus">About Us</a>
+                </div>
+                <div class="header-right">
+                    <a href="{{ url_for('changePassword') }}"><button id='changePassword'>Change Password</button></a>
+                    <a href="{{ url_for('logout') }}">
+                            <button id='signOut' type="submit">Sign Out</button>
+                    </a>
+              </div>
+        </header>
+        <div class="userBar">
+            <p class="showun">Logged in as {% if username %}<b>{{ username }}</b>{% endif %}</p>
+        </div>
+        <div class="questioning">
+            <form method="POST" id="preferencesForm">
+            <h2>Please answer the questions here to allow us to customize your calendar to your preference</h2>
+            <label>How many AP courses are you taking?</label>
+            <br>
+            <input type="number" id="numberOfAP" min="1" max="10">
+            <br>
+            <br>
+            <div id="errorContainer" class="error"></div>
+            <div class="dropdown">
+                <button type = "button" onclick="myFunction()" class="dropbtn" id="selectAPCourses">Select AP Courses</button>
+                <div id="myDropdown" class="dropdown-content">
+                        <input type="text" placeholder="Search.." id="myInput" class="searchAP" onkeyup="filterFunction()">
+                            <!--
+                            <br> 
+                            <input type="checkbox" id="AP_Calculus_AB" value="AP Calculus AB" class="checkboxToggle">
+                            <label for="AP_Calculus_AB">AP Calculus AB</label>
+                            <br>  
+                            <input type="checkbox" id="AP_Calculus_BC" value="AP Calculus BC" class="checkboxToggle">
+                            <label for="AP_Calculus_BC">AP Calculus BC</label>
+                            <br> 
+                            <input type="checkbox" id="AP_Statistics" value="AP Statistics" class="checkboxToggle">
+                            <label for="AP_Statistics">AP Statistics</label>
+                            <br> 
+                            <input type="checkbox" id="AP_Biology" value="AP Biology" class="checkboxToggle">
+                            <label for="AP_Biology">AP Biology</label>
+                            <br> 
+                            <input type="checkbox" id="AP_Chemistry" value="AP Chemistry" class="checkboxToggle">
+                            <label for="AP_Chemistry">AP Chemistry</label>
+                            <br> 
+                            <input type="checkbox" id="AP_Physics_1:_Algebra_Based" value="AP Physics 1: Algebra-Based" class="checkboxToggle">
+                            <label for="AP_Physics_1:_Algebra_Based">AP Physics 1: Algebra-Based</label>
+                            <br> 
+                            <input type="checkbox" id="AP_Physics_2:_Algebra_Based" value="AP Physics 2: Algebra-Based" class="checkboxToggle">
+                            <label for="AP_Physics_2:_Algebra_Based">AP Physics 2: Algebra-Based</label>
+                            <br> 
+                            <input type="checkbox" id="AP_Physics_C:_Mechanics" value="AP Physics C: Mechanics" class="checkboxToggle">
+                            <label for="AP_Physics_C:_Mechanics">AP Physics C: Mechanics</label>
+                            <br> 
+                            <input type="checkbox" id="AP_Physics_C:_Electricity_Magnetism" value="AP Physics C: Electricity and Magnetism" class="checkboxToggle">
+                            <label for="AP_Physics_C:_Electricity_Magnetism">AP Physics C: Electricity and Magnetism</label>
+                            <br> 
+                            <input type="checkbox" id="AP_Environmental_Science" value="AP Environmental Science" class="checkboxToggle">
+                            <label for="AP_Environmental_Science">AP Environmental Science</label>
+                            <br> 
+                            <input type="checkbox" id="AP_Computer_Science_A" value="AP Computer Science A" class="checkboxToggle">
+                            <label for="AP_Computer_Science_A">AP Computer Science A</label>
+                            <br> 
+                            <input type="checkbox" id="AP_Computer_Science_Principles" value="AP Computer Science Principles" class="checkboxToggle">
+                            <label for="AP_Computer_Science_Principles">AP Computer Science Principles</label>
+                            <br> 
+                            <input type="checkbox" id="AP_Psychology" value="AP Psychology" class="checkboxToggle">
+                            <label for="AP_Psychology">AP Psychology</label>
+                            <br> 
+                            <input type="checkbox" id="AP_World_History:_Modern" value="AP World History: Modern" class="checkboxToggle">
+                            <label for="AP_World_History:_Modern">AP World History: Modern</label>
+                            <br> 
+                            <input type="checkbox" id="AP_European_History" value="AP European History" class="checkboxToggle">
+                            <label for="AP_European_History">AP European History</label>
+                            <br> 
+                            <input type="checkbox" id="AP_United_States_History" value="AP United States History" class="checkboxToggle">
+                            <label for="AP_United_States_History">AP United States History</label>
+                            <br> 
+                            <input type="checkbox" id="AP_United_States_Government_and_Politics" value="AP United States Government and Politics" class="checkboxToggle">
+                            <label for="AP_United_States_Government_and_Politics">AP United States Government and Politics</label>
+                            <br> 
+                            <input type="checkbox" id="AP_Comparative_Government_and_Politics" value="AP Comparative Government and Politics" class="checkboxToggle">
+                            <label for="AP_Comparative_Government_and_Politics">AP Comparative Government and Politics</label>
+                            <br> 
+                            <input type="checkbox" id="AP_Macroeconomics" value="AP Macroeconomics" class="checkboxToggle">
+                            <label for="AP_Macroeconomics">AP Macroeconomics</label>
+                            <br> 
+                            <input type="checkbox" id="AP_Microeconomics" value="AP Microeconomics" class="checkboxToggle">
+                            <label for="AP_Microeconomics">AP Microeconomics</label>
+                            <br> 
+                            <input type="checkbox" id="AP_English_Language_and_Composition" value="AP English Language and Composition" class="checkboxToggle">
+                            <label for="AP_English_Language_and_Composition">AP English Language and Composition</label>
+                            <br> 
+                            <input type="checkbox" id="AP_English_Literature_and_Composition" value="AP English Literature and Composition" class="checkboxToggle">
+                            <label for="AP_English_Literature_and_Composition">AP English Literature and Composition</label>
+                            <br> 
+                            <input type="checkbox" id="AP_Spanish_Language_and_Culture" value="AP Spanish Language and Culture" class="checkboxToggle">
+                            <label for="AP_Spanish_Language_and_Culture">AP Spanish Language and Culture</label>
+                            <br> 
+                            <input type="checkbox" id="AP_Spanish_Literature_and_Culture" value="AP Spanish Literature and Culture" class="checkboxToggle">
+                            <label for="AP_Spanish_Literature_and_Culture">AP Spanish Literature and Culture</label>
+                            <br> 
+                            <input type="checkbox" id="AP_French_Language_and_Culture" value="AP French Language and Culture" class="checkboxToggle">
+                            <label for="AP_French_Language_and_Culture">AP French Language and Culture</label>
+                            <br> 
+                            <input type="checkbox" id="AP_German_Language_and_Culture" value="AP German Language and Culture" class="checkboxToggle">
+                            <label for="AP_German_Language_and_Culture">AP German Language and Culture</label>
+                            <br> 
+                            <input type="checkbox" id="AP_Italian_Language_and_Culture" value="AP Italian Language and Culture" class="checkboxToggle">
+                            <label for="AP_Italian_Language_and_Culture">AP Italian Language and Culture</label>
+                            <br> 
+                            <input type="checkbox" id="AP_Latin" value="AP Latin" class="checkboxToggle">
+                            <label for="AP_Latin">AP Latin</label>
+                            <br> 
+                            <input type="checkbox" id="AP_Art_History" value="AP Art History" class="checkboxToggle">
+                            <label for="AP_Art_History">AP Art History</label>
+                            <br> 
+                            <input type="checkbox" id="AP_Music_Theory" value="AP Music Theory" class="checkboxToggle">
+                            <label for="AP_Music_Theory">AP Music Theory</label>
+                            <br> 
+                            <input type="checkbox" id="AP_2-D_Art_and_Design" value="AP 2-D Art and Design" class="checkboxToggle">
+                            <label for="AP_2-D_Art_and_Design">AP 2-D Art and Design</label>
+                            <br> 
+                            <input type="checkbox" id="AP_3-D_Art_and_Design" value="AP 3-D Art and Design" class="checkboxToggle">
+                            <label for="AP_3-D_Art_and_Design">AP 3-D Art and Design</label>
+                            <br> 
+                            <input type="checkbox" id="AP_Drawing" value="AP Drawing" class="checkboxToggle">
+                            <label for="AP_Drawing">AP Drawing</label>
+                            <br> 
+                            <input type="checkbox" id="AP_Research" value="AP Research" class="checkboxToggle">
+                            <label for="AP_Research">AP Research</label>
+                            <br> 
+                            <input type="checkbox" id="AP_Capstone_Seminar" value="AP Seminar" class="checkboxToggle">
+                            <label for="AP_Seminar">AP Seminar</label>
+                            <br> 
+                            <input type="checkbox" id="AP_Chinese_Language_and_Culture" value="AP Chinese Language and Culture" class="checkboxToggle">
+                            <label for="AP_Chinese_Language_and_Culture">AP Chinese Language and Culture</label>
+                            <br> 
+                            <input type="checkbox" id="AP_Japanese_Language_and_Culture" value="AP Japanese Language and Culture" class="checkboxToggle">
+                            <label for="AP_Japanese_Language_and_Culture">AP Japanese Language and Culture</label>
+                            <br> 
+                            <input type="checkbox" id="AP_Human_Geography" value="AP Human Geography" class="checkboxToggle">
+                            <label for="AP_Human_Geography">AP Human Geography</label>
+                            <br> 
+                            <input type="checkbox" id="AP_African_American_Studies" value="AP African American Studies" class="checkboxToggle">
+                            <label for="AP_African_American_Studies">AP African American Studies</label>
+                            -->
+
+                </div>
+            </div>
+            <br>
+            <div id="testDatesContainer" class="testDatesBox">
+
+            </div>
+            <br>
+            <br>
+            <!--
+            <label>On average, how many hours do you have each day to study for your AP tests?</label>
+                <input type="number" id="timePerDay" min="1" max="12">
+                -->    
+            <label>Would you like your hardest topics in the beginning of your preparation, or closer to the exam?</label>
+            <br>
+            <input type="radio" id="beginning" name="scheduleStrength" value="yes" checked> <label>At the beginning</label>
+            <input type="radio" id="end" name="scheduleStrength" value="no"> <label>At the end</label>
+            <br><br>
+            <input type="hidden" id="coursesAndDates" name="coursesAndDates" value="data">
+            <input type="hidden" id="preferences" name="preferences" value="data">
+            <p class="error" id="missingInfo"></p>    
+            <a href='{{ url_for('settings') }}'><button id="submitPreferencesButton" class="submit_preferences-button" onclick="submitPreferences()">Submit Preferences</button></a>
+
+            </form>
+        </div>
+        <script src="{{ url_for('static', filename='script.js') }}"></script>
+    </body>
+</html>

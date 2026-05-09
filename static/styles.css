@@ -1,0 +1,1070 @@
+body {
+  font-family: "Kanit", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  background-color: #08121e;
+  
+} 
+.header {
+    position: relative;
+    overflow:hidden;
+    background-color: #08121e;
+    padding: 20px 10px;
+  }
+  
+  /* Style the header links */
+  .header a {
+    float: left;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    font-size: 25px;
+    line-height: 25px;
+    border-width: 5px;
+    border-radius: 4px;
+    border-style: solid;
+    border-color: #08121e;
+  }
+  
+  /* Style the logo link (notice that we set the same value of line-height and font-size to prevent the header to increase when the font gets bigger */
+  .header a.logo {
+    font-size: 25px;
+    font-weight: bold;
+  }
+  
+  /* Style the active/current link*/
+  .header a.active {
+    color: dodgerblue;
+    margin-left:50px;
+    border-width: 5px;
+    border-radius: 4px;
+    border-color: #08121e;
+  }
+
+  .inactive{
+    color: white;
+    margin-left: 50px;
+    border-width: 5px;
+    border-radius: 4px;
+    border-color: #08121e;
+  }
+
+  .inactive:hover{
+    border-style: solid;
+    border-bottom-color: dodgerblue;
+  }
+  
+  /* Float the link section to the right */
+  .header-right {
+    text-align: right;
+    float: right;
+    width: 600px;
+    display: flex;
+    justify-content: flex-end;
+    vertical-align: middle;
+    align-items: center;
+  }
+
+  #header-logo {
+    height: 50px;
+  }
+
+  .header-button {
+    width: 175px;
+    height: 50px;
+    background-color: #08121e;
+    color: dodgerblue;
+    text-align: center;
+    display: inline-block;
+    font-size: 25px;
+    border-radius: 12px;
+    border-width: 5px;
+    border-color: #1e90ff;
+    font-family: "Kanit", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  .header-button:hover {
+    background-color: dodgerblue;
+    color: #08121e;
+  }
+
+  .topnav-centered {
+    float: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  
+  .banner {
+    position: relative; /* Allows positioning of content over the image */
+    width: 100%; /* Banner width */
+    height: 800px; /* Banner height (adjust as needed) */
+  }
+  
+  .banner img {
+    background-image: url("images/banner.gif");
+    width: 100%; /* Fills the banner container */
+    height: 100%; /* Fills the banner container */
+    object-fit: cover; /* Scales the image to cover the banner */
+  }
+
+  .banner2 {
+    position: relative; /* Allows positioning of content over the image */
+    width: 100%; /* Banner width */
+    height: 450px; /* Banner height (adjust as needed) */
+  }
+  
+  .banner2 img {
+    background-image: url("images/banner.gif");
+    width: 100%; /* Fills the banner container */
+    height: 100%; /* Fills the banner container */
+    object-fit: cover; /* Scales the image to cover the banner */
+  }
+  
+  .banner-content {
+    position: absolute; /* Positions content on top of the image */
+    top: 33%; /* Vertically centers the content */
+    transform: translateY(-50%); /* Adjusts vertical position for different layouts */
+    left: 20px; /* Adds left padding */
+    color: black; /* Text color (adjust for contrast with image) */
+    padding-left: 100px;
+    padding-right:100px;
+    height: 400px;
+  }
+  
+  .banner-content h1 { 
+    font-size: 100px; /* Adjust heading size */ /* Adds space between heading and sub-header */
+    margin-bottom: 5px;
+  }
+
+  .banner-content p {
+    font-size: 35px; /* Adjust heading size */
+    margin-bottom: 30px; /* Adds space between heading and sub-header */
+    margin-top: 0px;
+  }
+  
+  .banner-content button {
+    width: 300px;
+    background-color: white; /* Button color */
+    color: dodgerblue; /* Button text color */
+    border-width: 5px;
+    border-color: dodgerblue;
+    border-radius: 30px; /* Add rounded corners */
+    cursor: pointer; /* Indicates clickable element */
+    font-size: 30px;
+    font-family: "Kanit", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  .banner-content button:hover {
+    background-color: #1e90ff;
+    color: white;
+  }
+
+.userBar {
+  background-color: #08121e;
+  align-items: center;
+  vertical-align: middle;
+  justify-content: center;
+  width: 100%;
+  height: 50px;
+  text-align: center;
+}
+
+  .descriptions{
+    position: relative;
+    width: 100%; /* Banner width */
+    min-height: 800px;
+    background-color: #08121e;
+  }
+
+  .info{
+    position:relative;
+    width: 60%;
+    height: 200px;
+    margin-left: 20%;
+    padding-top:3.5%;
+    margin-right: 20%;
+    color: white;
+  }
+
+  .info img{
+    width: 300px;
+    height: 300px;
+    float:left;
+  }
+
+  .info-right{
+    float: right;
+  }
+
+  .info-right h3{
+    font-size: 55px;
+  }
+
+  .info-right p{
+    font-size: 25px;
+  }
+
+  .about-us{
+    position:relative;
+    width: 60%;
+    height: 200px;
+    margin-left: 20%;
+    margin-top:10%;
+    margin-right: 20%;
+    color: white;
+  }
+
+  .about-us img{
+    width: 300px;
+    height: 300px;
+    border-radius: 25%;
+    float:left;
+  }
+
+  .about-us-left{
+    float:right;
+  }
+
+  .about-us-left h3{
+    font-size: 55px;
+  }
+
+  .about-us-left p{
+    font-size: 25px;
+  }
+
+.subbanner {
+  width: 100%;
+  height: 40%;
+}
+
+  .more-info{
+    margin-left: 10%;
+    margin-right: 10%;
+  }
+
+  .more-info h3{
+    font-size: 40px;
+    font-style:italic;
+    margin-bottom: 0%;
+  }
+
+  .more-info p{
+    font-size: 18px;
+    margin-top: 0%;
+  }
+
+  .documentation{
+    margin-top: 4%;
+    margin-left: 10%;
+    margin-right: 10%;
+  }
+
+  .documentation h3{
+    font-style: italic;
+    font-size: 40px;
+    margin-bottom: 0%;
+  }
+
+  .documentation p{
+    font-size: 18px;
+    margin-top: 0%;
+  }
+
+  .entire-about{
+    position: relative;
+    width: 100%; /* Banner width */
+    min-height: 1500px;
+    background-color: #08121e;
+    color: white;
+  }
+
+  .entire-about h3{
+    font-size: 50px;
+  }
+
+  .entire-about p{
+    font-size: 31px;
+  }
+
+  .about-brief{
+    margin-left: 10%;
+    margin-right:10%;
+    padding-top:3%;
+  }
+
+  .more-purpose{
+    margin-left: 10%;
+    margin-right:10%;
+    margin-top:3%;
+  }
+
+  .team{
+    margin-left: 3%;
+    margin-right: 3%;
+    margin-top:3%;
+  }
+
+  .team h3{
+    font-size: 50px;
+    margin-bottom: 2%;
+  }
+
+  .team p{
+    font-size: 20px;
+  }
+
+  .team img{
+    border-radius: 40%;
+    width: 300px;
+    height:300px;
+  }
+
+  .shreesh{
+    float: left;
+    margin-right: 3%;
+  }
+  .shreesh p{
+    width:300px;
+  }
+
+  .yashwant{
+    float: left;
+    margin-right: 3%;
+  }
+  .yashwant p{
+    width:300px;
+  }
+
+  .atharva{
+    float: left;
+    margin-right: 3%;
+  }
+  .atharva p{
+    width:300px;
+  }
+
+  .aryan{
+    float: left;
+  }
+  .aryan p{
+    width:300px;
+  }
+
+  .entire-info{
+    position: relative;
+    width: 100%; /* Banner width */
+    min-height: 1000px;
+    background-color: #08121e;
+    color: white;
+  }
+
+  .login-background{
+    width:100%;
+    height:100%;
+    position:relative;
+  }
+
+  .login-background img{
+    width:100%;
+    height:100vh;
+  }
+
+  .login-box{
+    position: absolute; /* Positions content on top of the image */
+    top: 50%; /* Vertically centers the content */
+    transform: translateY(-50%); /* Adjusts vertical position for different layouts */
+    /*left: 20px;  Adds left padding */
+    color: white; /* Text color (adjust for contrast with image) */
+    margin-left: 35%;
+    padding-left: 7%;
+    padding-top: 1%;
+    padding-bottom: 4%;
+    padding-right: 7%;
+    height: 525px;
+    background-color: #08121e;
+    border-radius: 3.5%;
+    width:315px;
+  }
+
+  .password-box{
+    position: absolute; /* Positions content on top of the image */
+    top: 50%; /* Vertically centers the content */
+    transform: translateY(-50%); /* Adjusts vertical position for different layouts */
+    /*left: 20px;  Adds left padding */
+    color: white; /* Text color (adjust for contrast with image) */
+    margin-left: 35%;
+    padding-left: 7%;
+    padding-top: 1%;
+    padding-bottom: 4%;
+    padding-right: 7%;
+    height: 525px;
+    background-color: #08121e;
+    border-radius: 3.5%;
+    width:315px;
+  }
+  .password-box label{
+    font-size: 30px;
+  }
+
+  .password-box input{
+    width: 300px;
+    font-size: 35px;
+    height: 40px; 
+  }
+
+  .password-box button{
+    width: 300px;
+    background-color: white; /* Button color */
+    color: dodgerblue; /* Button text color */
+    border-width: 5px;
+    border-color: dodgerblue;
+    border-radius: 30px; /* Add rounded corners */
+    cursor: pointer; /* Indicates clickable element */
+    font-size: 30px;
+    font-family: "Kanit", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    margin-top: 5%;
+  }
+
+  .back-home{
+    float:left;
+  }
+
+  #login_logo {
+    height: 52.5px;
+    width: 315px;
+  }
+
+
+  .login-box label{
+    font-size: 30px;
+  }
+
+  .login-box input{
+    width: 300px;
+    font-size: 35px;
+    height: 40px; 
+  }
+
+  .login-box button{
+    width: 300px;
+    background-color: white; /* Button color */
+    color: dodgerblue; /* Button text color */
+    border-width: 5px;
+    border-color: dodgerblue;
+    border-radius: 30px; /* Add rounded corners */
+    cursor: pointer; /* Indicates clickable element */
+    font-size: 30px;
+    font-family: "Kanit", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    margin-top: 5%;
+  }
+
+  .account-already{
+    width:300px;
+  }
+
+  .account-needed{
+    width:400px;
+  }
+
+  .checkSchedule{
+    background-color: rgb(232, 232, 232);
+    position: relative;
+    width:100%;
+    min-height: 1500px;
+  }
+
+  .courseSelections{
+    border-style: solid;
+    border-color:#08121e;
+    display:inline-block;
+    margin-left: 2.5%;
+    margin-top: 5%;
+    padding-left: 2%;
+    padding-right: 2%;
+    margin-bottom: 10px;
+    width: 400px;
+  }
+
+  .courseSelections h2{
+    font-style: italic;
+  }
+
+  .courseSelections h5{
+    font-size: 18px;
+  }
+
+  /* Weekdays (Mon-Sun) */
+.weekdays {
+  padding-top: 10px;
+  background-color:rgb(232, 232, 232);
+  width: 650px;
+  margin-top: 5%;
+  margin-right: 2.5%;
+  float:right;
+  padding-left: 4px;
+  padding-right: 4px;
+  padding-bottom:10px;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+}
+
+.weekdays li {
+  display: inline-block;
+  margin-left: 6.75%;
+  color: #666;
+  font-size: 16px;
+  text-align: center;
+}
+
+.weekdays div{
+  border-style: solid;
+  border-color:#08121e;
+  width: 130px;
+  height: 200px;
+  display: inline-flex;
+  overflow: auto;
+}
+
+.dates{
+  text-align: center;
+  font-size: 22px;
+}
+
+.weekSelect{
+  text-align: center;
+  margin-left: 37%;
+  margin-right: 2%;
+}
+
+.questioning{
+  background-color: rgb(232, 232, 232);
+  position: relative;
+  background-size: cover;
+  width:100%;
+  height: 100%;
+  text-align: center;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.questioning h2{
+  padding-top: 5%;
+}
+
+
+#myInput {
+  box-sizing: border-box;
+  font-size: 16px;
+  padding: 14px 20px 12px 75px;
+  border: none;
+  border-bottom: 1px solid #ddd;
+}
+
+#myInput:focus {outline: 3px solid #ddd;}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #f6f6f6;
+  min-width: 230px;
+  overflow: auto;
+  border: 1px solid #ddd;
+  z-index: 1;
+  height: 300px;
+}
+
+
+
+.dropdown-content input{
+  float:left;
+}
+
+.dropdown a:hover {background-color: #ddd;}
+
+.show {display: block;}
+
+.dropbtn {
+    width: 300px;
+    height: 50px;
+    background-color: #08121e;
+    color: dodgerblue;
+    text-align: center;
+    display: inline-block;
+    font-size: 25px;
+    border-radius: 12px;
+    border-width: 5px;
+    border-color: #1e90ff;
+    font-family: "Kanit", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  .dropbtn:hover, .dropbtn:focus {
+    background-color: dodgerblue;
+    color: #08121e;
+  }
+
+.error {
+  color: red;
+  font-weight: bold;
+}
+/*.error{
+  color: red;
+  display:none;
+  border-style: solid;
+  border-color:black;
+  background-color: aliceblue;
+  box-shadow: 6px 6px 5px grey;
+  position:relative;
+  z-index: 1;
+  margin-top: 30%;
+  width: 100%;
+  height: 300px;
+  
+}
+*/
+
+.testDatesBox {
+  border-style: solid;
+  border-color:#08121e;
+  display:inline-block;
+  margin-top: 5%;
+  padding-left: 2%;
+  padding-right: 2%;
+  margin-bottom: 5px;
+  width: 80vw;
+}
+
+.showun {
+  color: dodgerblue;
+  font-size: 25px;
+  display: inline-block;
+  text-align: center;
+  margin: 0 auto;
+}
+
+#userSettings {
+  margin-right: 5px;
+  height: 45px;
+  width: 45px;
+}
+
+
+#changePassword {
+  width: 250px;
+  height: 50px;
+  background-color: #08121e;
+  color: dodgerblue;
+  text-align: center;
+  display: inline-block;
+  font-size: 25px;
+  border-radius: 12px;
+  border-width: 5px;
+  border-color: #1e90ff;
+  font-family: "Kanit", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  margin-right: 10px;
+}
+
+#changePassword:hover {
+  background-color: dodgerblue;
+  color: #08121e;
+}
+
+#signOut {
+  width: 150px;
+  height: 50px;
+  background-color: #08121e;
+  color: dodgerblue;
+  text-align: center;
+  display: inline-block;
+  font-size: 25px;
+  border-radius: 12px;
+  border-width: 5px;
+  border-color: #1e90ff;
+  font-family: "Kanit", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  margin-right: 10px;
+}
+
+#signOut:hover {
+  background-color: dodgerblue;
+  color: #08121e;
+}
+
+table {
+  border-collapse: collapse; /* Remove gaps between cells */
+}
+
+th, td {
+  border: 5px solid dodgerblue; /* Blue border for all cells */
+
+  width: 400px;
+  height: 1   0px;
+  padding: 5px; /* Add some padding for aesthetics */
+  text-align: center; /* Center text within cells */
+}
+
+td {
+  height: 30px;
+}
+
+th {
+  background-color: dodgerblue; /* Blue background for header row */
+  color: #000000; /* Black text for header row */
+}
+
+#scheduleButtons {
+  background-color: rgb(232, 232, 232);
+  text-align: center;
+  justify-content: center;
+  align-content: center;
+  align-items: center;
+}
+
+#regenerate {
+  width: 750px;
+  height: 50px;
+  background-color: rgb(232, 232, 232);
+  color: dodgerblue;
+  text-align: center;
+  display: inline-block;
+  font-size: 25px;
+  border-radius: 12px;
+  border-width: 5px;
+  border-color: #1e90ff;
+  font-family: "Kanit", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  margin-right: 10px;
+  margin-top: 20px;
+}
+
+#regenerate:hover {
+  background-color: #1e90ff;
+  color: rgb(232, 232, 232)
+}
+
+.submit_preferences-button{
+  width: 325px;
+  height: 200px;
+  background-color: #08121e;
+  color: dodgerblue;
+  text-align: center;
+  display: inline-block;
+  font-size: 30px;
+  border-radius: 12px;
+  border-width: 5px;
+  border-color: #1e90ff;
+  font-family: "Kanit", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  margin-bottom: 20px;
+}
+
+.submit_preferences-button:hover, .submit_preferences-button:focus {
+  background-color: dodgerblue;
+  color: #08121e;
+
+}
+
+#entireSchedule {
+  width: 100%;
+  background-color: #ddd;
+  border-radius: 5px;
+  border-color: #08121e;
+}
+.regenerate-button{
+  width: 325px;
+  height: 200px;
+  background-color: #08121e;
+  color: dodgerblue;
+  text-align: center;
+  display: inline-block;
+  font-size: 30px;
+  border-radius: 12px;
+  border-width: 5px;
+  border-color: #1e90ff;
+  font-family: "Kanit", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  margin-bottom: 20px;
+}
+.regenerate-button:hover, .regenerate-button:focus {
+  background-color: dodgerblue;
+  color: #08121e;
+
+}
+
+  /* Add media queries for responsiveness - when the screen is 500px wide or less, stack the links on top of each other */
+  @media screen and (max-width: 1440px) {
+    .team div{
+      margin-right: 20%;
+    }
+  }  @media screen and (max-width: 1380px) {
+    .header-right {
+      width: 225px;
+      flex-direction: column;
+    }
+    .team img{
+      width: 25vw;
+      height: 25vw;
+    }
+    .team div{
+      width: 25vw;
+    }
+  }  
+  @media screen and (max-width: 1220px) {
+    .courseSelections{
+      width: 35vw;
+    }
+    .weekdays{
+      width: 45vw;
+    }
+    
+    
+  } 
+  @media screen and (max-width: 975px) {
+    #changePassword {
+      width: 168px;
+      font-size: 15px;
+    }
+    .info{
+      font-size: 5vw;
+    }
+    .about-us{
+      font-size: 5vw;
+    }
+    .banner-content h1{
+      font-size: 8.2vw;
+    }
+    .banner-content p{
+      font-size: 4.5vw;
+    }
+    .info-right h3{
+      font-size: 6.0vw;
+    }
+    .info-right p{
+      font-size: 3.5vw;
+    }
+    .about-us-left h3{
+      font-size: 6.0vw;
+    }
+    .about-us-left p{
+      font-size: 3.5vw;
+    }
+    .info-left img{
+      width: 40vw;
+      height: 40vw;
+    }
+    .about-us-right img{
+      width: 40vw;
+      height: 40vw;
+      padding-top: 10px;
+    }
+    .banner{
+      height: 90vw;
+    }
+    .banner-content button{
+      font-size: 4.5vw;
+    }
+    .more-info h3{
+      font-size: 6.0vw;
+    }
+    .more-info p{
+      font-size: 3.5vw;
+    }
+    .entire-about h3{
+      font-size: 6.0vw;
+    }
+    .about-brief p{
+      font-size: 3.5vw;
+    }
+    .more-purpose p{
+      font-size: 3.5vw;
+    }
+    .team p{
+      font-size: 3vw;
+    }
+    .team img{
+      width: 30vw;
+      height: 30vw;
+    }
+
+  }  
+  @media screen and (max-width: 850px) {
+    .header a {
+      float: none;
+      display: block;
+      text-align: left;
+    }
+    .header-right {
+      float: none;
+    }
+    .topnav-centered {
+        position: relative;
+        top: 0;
+        left: 0;
+        transform: none;
+      }
+      #changePassword {
+        width: 200px;
+        font-size: 20px;
+      }
+      
+      .regenerate-button{
+        width: 35vw;
+        height: 200px;
+        font-size: 23px;
+      }
+
+      .login-box{
+        font-size: 1.7vw;
+        width:40vw;
+      }
+      .login-box label{
+        font-size: 5vw;
+      }
+      .login-box input{
+        font-size: 4vw;
+        width: 35vw;
+      }
+      .login-box button{
+        font-size: 4vw;
+        width: 35vw;
+      }
+      #login_logo{
+        width:40vw;
+      }
+
+      .password-box{
+        font-size: 1.7vw;
+        width:40vw;
+      }
+      .password-box label{
+        font-size: 4vw;
+      }
+      .password-box input{
+        font-size: 3.5vw;
+        width: 35vw;
+      }
+      .password-box button{
+        font-size: 4vw;
+        width: 35vw;
+      }
+      .team div{
+        margin-right: 3%;
+        width: 300px;
+      }
+  } 
+  @media screen and (max-width: 700px) {
+    .regenerate-button{
+      width: 60vw;
+      height: 200px;
+      font-size: 20px;
+    }
+    
+
+    .courseSelections{
+      width: 80vw;
+    }
+    .weekdays {
+      width: 80vw;
+    }
+    .banner-content{
+      padding-left: 0%;
+      padding-right:0%;
+      width: 80vw;
+      margin-top: 20vw; /* Vertically centers the content */
+      
+    }
+    .banner-content button{
+      width: 60vw;
+    }
+    
+  } 
+  @media screen and (max-width: 600px) {
+    .checkSchedule{
+      min-height: 2200px;
+    }
+    .entire-info{
+      min-height: 60vh;
+    }
+  } 
+  @media screen and (max-width: 400px) {
+    .submit_preferences-button{
+      width: 250px;
+      height: 150px;
+    }
+    .dropbtn{
+      width: 250px; 
+      font-size: 20px;
+    }
+    .regenerate-button{
+      width: 60vw;
+      height: 175px;
+      font-size: 5vw;
+    }
+    .courseSelections{
+      font-size: 5vw;
+    }
+    .header-button{
+      font-size: 7vw;
+      width: 50vw;
+    }
+    .weekdays {
+      width: 80vw;
+    }
+    .login-box{
+      height: 400px;
+    }
+    .password-box{
+      height: 400px;
+    }
+    .banner-content{
+      padding-left: 0%;
+      padding-right:0%;
+      width: 80vw;
+      margin-top: 40vw; /* Vertically centers the content */
+      
+    }
+  } 
+  
+  @media screen and (max-width: 350px) {
+    .weekdays{
+      font-size:4vw; 
+    }
+    .regenerate-button{
+      font-size:5vw; 
+    }
+    .entire-info{
+      min-height: 340px;
+    }
+    .banner-content{
+      padding-left: 0%;
+      padding-right:0%;
+      width: 80vw;
+      margin-top: 50vw; /* Vertically centers the content */
+      
+    }
+  }

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="static/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <script src="script.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <title>Schedule | APexa</title>
+</head>
+
+<body>
+    <header>
+        <div class="header">
+            <a href="/" class="logo"><img id="header-logo" src='static/logo.png'></a>
+            <div class="topnav-centered">
+                <a href="/" class="inactive">Home</a>
+                <a class="inactive" href="info">Info</a>
+                <a class="inactive" href="aboutus">About Us</a>
+            </div>
+            <div class="header-right">
+                <a href="{{ url_for('changePassword') }}"><button id='changePassword'>Change Password</button></a>
+                <a href="{{ url_for('logout') }}">
+                    <button id='signOut' type="submit">Sign Out</button>
+                </a>
+            </div>
+    </header>
+    <div class="userBar">
+        <p class="showun">Logged in as {% if username %}<b>{{ username }}</b>{% endif %}</p>
+    </div> 
+ 
+    <div class="checkSchedule">
+
+        <div class="courseSelections">
+            <h2>Schedule for Today ({{ cdate }})</h2>
+            <h3></h3>
+            {% for course, units in today_info.items() %}
+            <h2>In {{ course }}</h2>
+                    {% for unit, score in units.items() %}
+                    <h3><ul>Study/Finish {{ score }} of {{ unit }}</ul></h3>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% endfor %}
+            <h3>Helpful Links To Study:</h3>
+            <ul>
+                <li><a href="https://www.collegeboard.org/"> College Board </a></li>
+                <li><a href="https://www.totalregistration.net/AP-Exam-Registration-Service/AP-College-Board-Links.php"> AP Exam Info</a></li>
+                <li><a href="https://www.albert.io/blog/best-ap-review-guides/"> Review Guides </a></li>
+                <li><a href="https://www.varsitytutors.com/advanced_placement-practice-tests"> AP Practice Tests</a></li>
+            </ul>
+
+            <h2>Access the schedule for a different date</h2>
+            <form action="" method="post">
+                <h3><label for="date">Enter the date:</label></h3>
+                <select id="accessDate" name="accessDate">
+                    {% for date, details in study_schedule.study_schedule.items() %}
+                    <option value="{{ details.date }}">{{ details.date }}</option>
+                    {% endfor %}
+                  </select>
+                <input type="submit" value="Submit">
+            </form>
+            {% if accessdateInfo != None %}
+                <br>
+                <h2>Schedule for ({{ accessDate }})</h2>
+                <h3></h3>
+                {% for course, units in accessdateInfo.items() %}
+                    <h2>In {{ course }}</h2>
+                            {% for unit, score in units.items() %}
+                            <h3><ul>Study/Finish {{ score }} of {{ unit }}</ul></h3>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% endfor %}
+            {% endif %}
+        </div>
+    <!--
+        <div class="courseSelections">
+            <h2>Schedule for Today ({{ cdate }})</h2>
+            <h3></h3>
+            {% for date, courses in study_schedule.study_schedule.items() %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Unit</th>
+                        <th>Score</th>
+                    </tr>
+                </thead>
+            {% for course, units in courses.items() %}
+            <tbody>
+                    <tr>
+                        <td>Course : {{ course }}</td>
+                        <td>
+                            {{units}}
+                        </td>
+
+                    </tr>
+            </tbody>
+            
+            {% endfor %}
+            </table>
+            {% endfor %}
+        </div>
+        -->
+        <div class="weekdays">
+            <a href='{{ url_for('deleteSchedule') }}'>
+            <button class="submit_preferences-button" type = "button" onclick=""  id="settingbtn">Delete Schedule and Go to Settings/Regenerate New Schedule</button>
+            </a>
+            <h2>Calender</h2>
+            <table id="schedule">
+                <thead>
+                    <th>Date</th>
+                    <th>Schedule</th>
+                </thead>
+                {% for date, details in study_schedule.study_schedule.items() %}
+                <tr>
+                    <td>
+                        {{ details.date }}
+                    </td>
+                <td>
+                    Working on {{ details.numberOfUnits}} units in {{ details.numberOfCourses }} courses
+                </td>
+                </tr>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
